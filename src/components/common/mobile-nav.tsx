@@ -4,66 +4,60 @@ import { useState } from "react"
 import Link from "next/link"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
-import { Download } from "lucide-react"
-import { DialogTitle } from "../ui/dialog"
+import { Download, Menu } from "lucide-react"
+import { SheetTitle } from "@/components/ui/sheet"
+import { NAV_LINKS } from "@/lib/data/nav-links"
+import { ThemeToggle } from "./theme-toggle"
 
 export function MobileNav() {
   const [open, setOpen] = useState(false)
 
-  const navItems = [
-    { href: "#projects", label: "Projects" },
-    { href: "#skills", label: "Skills" },
-    { href: "#certifications", label: "Certifications" },
-    { href: "#recommendations", label: "Recommendations" },
-    { href: "#contact", label: "Contact" },
-  ]
-
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="sm" className="md:hidden">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-none border border-[#c8c8c2] bg-white text-black hover:bg-[#ff6a1a] hover:text-white md:hidden"
+        >
           <span className="sr-only">Toggle menu</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-6 w-6"
-          >
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
+          <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-        <DialogTitle>
-        </DialogTitle>
-        <nav className="flex flex-col gap-4 mt-8">
-          {navItems.map((item) => (
+      <SheetContent
+        side="right"
+        className="w-[320px] border-l border-[#c8c8c2] bg-[#eeeeeb] p-0 text-black sm:w-[400px]"
+      >
+        <SheetTitle className="border-b border-[#c8c8c2] px-5 py-5 font-mono text-xs uppercase tracking-[0.22em] text-black/60">
+          Navigation
+        </SheetTitle>
+        <nav className="flex flex-col">
+          {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-lg font-medium transition-colors hover:text-primary"
+              className="border-b border-[#c8c8c2] px-5 py-5 font-mono text-sm uppercase tracking-[0.18em] transition-colors hover:bg-white hover:text-[#ff6a1a]"
               onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
+          <div className="border-b border-[#c8c8c2] px-5 py-5">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-black/55">
+              Theme
+            </p>
+            <ThemeToggle fullWidth />
+          </div>
           <a
             href="/Darko_Reka_CV.pdf"
             download
+            className="px-5 py-6"
           >
             <Button
-              variant="outline"
               size="sm"
+              className="h-11 w-full rounded-none bg-[#ff6a1a] font-mono text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-[#e85d12]"
             >
-              <Download className="mr-2 h-4 w-4" />
+              <Download className="mr-2 size-4" />
               Download CV
             </Button>
           </a>

@@ -1,57 +1,63 @@
 import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
-
 import { cn } from "@/lib/utils"
 
-const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-    {
-        variants: {
-            variant: {
-                default:
-                    "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-                destructive:
-                    "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-                outline:
-                    "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-                secondary:
-                    "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-                ghost: "hover:bg-accent hover:text-accent-foreground",
-                link: "text-primary underline-offset-4 hover:underline",
-            },
-            size: {
-                default: "h-9 px-4 py-2",
-                sm: "h-8 rounded-md px-3 text-xs",
-                lg: "h-10 rounded-md px-8",
-                icon: "h-9 w-9",
-            },
-        },
-        defaultVariants: {
-            variant: "default",
-            size: "default",
-        },
-    }
-)
+type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
+type ButtonSize = "default" | "sm" | "lg" | "icon"
 
-export interface ButtonProps
-    extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+const baseClasses =
+    "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-none border font-mono font-bold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a1a] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+
+const variantClasses: Record<ButtonVariant, string> = {
+    default: "border-[#ff6a1a] bg-[#ff6a1a] text-white hover:bg-[#e85d12]",
+    destructive: "border-red-600 bg-red-600 text-white hover:bg-red-700",
+    outline: "border-[#202020] bg-white text-black hover:bg-[#202020] hover:text-white",
+    secondary: "border-[#202020] bg-[#202020] text-white hover:bg-black",
+    ghost: "border-transparent bg-transparent text-black hover:border-[#c8c8c2] hover:bg-white",
+    link: "border-transparent bg-transparent px-0 text-black underline-offset-4 hover:text-[#ff6a1a] hover:underline",
+}
+
+const sizeClasses: Record<ButtonSize, string> = {
+    default: "h-11 px-5 text-xs",
+    sm: "h-9 px-4 text-[10px]",
+    lg: "h-12 px-7 text-xs",
+    icon: "size-9 p-0",
+}
+
+export function buttonVariants({
+    className,
+    size = "default",
+    variant = "default",
+}: {
+    className?: string
+    size?: ButtonSize
+    variant?: ButtonVariant
+} = {}) {
+    return cn(baseClasses, variantClasses[variant], sizeClasses[size], className)
+}
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     asChild?: boolean
+    size?: ButtonSize
+    variant?: ButtonVariant
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant, size, asChild = false, ...props }, ref) => {
-        const Comp = asChild ? Slot : "button"
+    ({ asChild = false, className, size = "default", variant = "default", children, ...props }, ref) => {
+        const classes = buttonVariants({ className, size, variant })
+
+        if (asChild && React.isValidElement<{ className?: string }>(children)) {
+            return React.cloneElement(children, {
+                className: cn(classes, children.props.className),
+            })
+        }
+
         return (
-            <Comp
-                className={cn(buttonVariants({ variant, size, className }))}
-                ref={ref}
-                {...props}
-            />
+            <button className={classes} ref={ref} {...props}>
+                {children}
+            </button>
         )
     }
 )
 Button.displayName = "Button"
 
-export { Button, buttonVariants }
+export { Button }
