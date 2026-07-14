@@ -104,8 +104,8 @@ function SheetOverlay({ className, ...props }: SheetOverlayProps) {
 
     return (
         <div
-            className={cn("fixed inset-0 z-50 bg-black/55 backdrop-blur-sm", className)}
-            onMouseDown={() => setOpen(false)}
+            className={cn("fixed inset-0 z-[100] bg-black/55 backdrop-blur-sm", className)}
+            onPointerDown={() => setOpen(false)}
             {...props}
         />
     )
@@ -131,6 +131,9 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
                 return
             }
 
+            const previousOverflow = document.body.style.overflow
+            document.body.style.overflow = "hidden"
+
             const handleKeyDown = (event: KeyboardEvent) => {
                 if (event.key === "Escape") {
                     setOpen(false)
@@ -138,7 +141,10 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
             }
 
             document.addEventListener("keydown", handleKeyDown)
-            return () => document.removeEventListener("keydown", handleKeyDown)
+            return () => {
+                document.body.style.overflow = previousOverflow
+                document.removeEventListener("keydown", handleKeyDown)
+            }
         }, [open, setOpen])
 
         if (!open) {
@@ -151,7 +157,7 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
                 <div
                     ref={ref}
                     className={cn(
-                        "fixed z-50 overflow-y-auto border-[#c8c8c2] bg-[#eeeeeb] text-black shadow-[0_28px_90px_rgba(20,20,20,0.24)]",
+                        "fixed z-[110] overflow-y-auto border-[#c8c8c2] bg-[#eeeeeb] text-black shadow-[0_28px_90px_rgba(20,20,20,0.24)]",
                         sideClasses[side],
                         className
                     )}
@@ -161,6 +167,7 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
                 >
                     <button
                         type="button"
+                        aria-label="Close navigation"
                         className="absolute right-4 top-4 grid size-9 place-items-center border border-[#c8c8c2] bg-white text-black transition-colors hover:bg-[#ff6a1a] hover:text-white"
                         onClick={() => setOpen(false)}
                     >
