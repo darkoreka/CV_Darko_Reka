@@ -138,6 +138,26 @@
     background-color: #24241f;
   }
 
+  .dark [class~="hover:bg-white"]:hover {
+    background-color: #2d2d28;
+  }
+
+  .dark [class~="hover:bg-[#ff6a1a]"]:hover,
+  .dark [class~="hover:bg-[#e85d12]"]:hover {
+    background-color: #ff8a3d;
+    color: #111110;
+  }
+
+  .dark [class~="hover:text-black"]:hover,
+  .dark [class~="hover:text-[#202020]"]:hover {
+    color: #f3f3ee;
+  }
+
+  .dark .group:hover [class~="group-hover:bg-[#ff6a1a]"][class~="group-hover:text-white"] {
+    background-color: #ff8a3d;
+    color: #111110;
+  }
+
   .dark [class~="bg-black"] {
     background-color: #f3f3ee;
     color: #111110;
